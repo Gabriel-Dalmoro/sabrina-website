@@ -7,12 +7,15 @@ export default function AdminShell({
   title,
   crumb,
   loggedIn = false,
+  aside,
   children,
 }: {
   title: string;
   /** Shown as "Administration / <crumb>" with a link back to /admin. */
   crumb?: string;
   loggedIn?: boolean;
+  /** Set beside the title on wide screens, under it on phones. */
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -38,7 +41,10 @@ export default function AdminShell({
             </form>
           ) : null}
         </div>
-        <h1 className="t-display mt-4 text-[length:var(--text-display-md)] !leading-none">{title}</h1>
+        <div className="mt-4 grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-14">
+          <h1 className="t-display text-[length:var(--text-display-md)] !leading-none">{title}</h1>
+          {aside}
+        </div>
         <div className="mt-12">{children}</div>
       </div>
     </section>

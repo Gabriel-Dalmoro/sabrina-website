@@ -104,7 +104,13 @@ export default function Footer() {
           className="t-ui mt-14 flex flex-col gap-2 border-t pt-6 text-xs sm:flex-row sm:justify-between"
           style={{ borderColor: 'var(--rule)', color: 'var(--quiet)' }}
         >
-          <p>© {new Date().getFullYear()} Sabrina Carlier</p>
+          <p>
+            © {new Date().getFullYear()} Sabrina Carlier
+            <span aria-hidden="true"> · </span>
+            <Link href="/admin" className="underline-offset-4 transition-colors hover:text-paper hover:underline">
+              Admin
+            </Link>
+          </p>
           <p>
             Site créé par{' '}
             <a

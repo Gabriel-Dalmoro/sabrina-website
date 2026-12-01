@@ -17,6 +17,23 @@ export const metadata: Metadata = {
  * Sabrina's way in: one address to remember, one login, then a big button
  * per tool. Each tool card says at a glance whether something needs her.
  */
+/**
+ * A line to start her session with. The guillemets are set in Bodoni: Hey
+ * October has no « » glyphs, so the brush script carries only the words.
+ */
+const QUOTE = (
+  <figure className="lg:justify-self-end lg:text-right">
+    <blockquote className="t-script t-script-md leading-[1.05] text-flame">
+      <span className="font-serif text-[0.8em] not-italic">« </span>
+      De vin, de poésie ou de vertu, à votre guise, mais enivrez-vous&nbsp;!
+      <span className="font-serif text-[0.8em] not-italic"> »</span>
+    </blockquote>
+    <figcaption className="t-label mt-4" style={{ color: 'var(--quiet)' }}>
+      — Charles Baudelaire
+    </figcaption>
+  </figure>
+);
+
 export default async function AdminHome() {
   if (!ADMIN_READY) {
     return (
@@ -31,7 +48,7 @@ export default async function AdminHome() {
 
   if (!(await isAdmin())) {
     return (
-      <AdminShell title="Bonjour Sabrina">
+      <AdminShell title="Bonjour Sabrina" aside={QUOTE}>
         <LoginForm next="/admin" />
       </AdminShell>
     );
@@ -42,7 +59,7 @@ export default async function AdminHome() {
   const published = all.filter((a) => a.status === 'published').length;
 
   return (
-    <AdminShell title="Bonjour Sabrina" loggedIn>
+    <AdminShell title="Bonjour Sabrina" aside={QUOTE} loggedIn>
       <ul className="grid gap-6 sm:grid-cols-2">
         <li>
           <Link
