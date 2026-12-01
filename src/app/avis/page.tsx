@@ -30,6 +30,10 @@ export default async function AvisPage() {
         lines={["Ce qu'on", 'en dit']}
         // Mint carries display type only — no script on this colourway.
         lead="Des mots laissés après un dîner, un atelier, un cours ou une conférence. Vous avez partagé une table avec moi ? Racontez-moi."
+        photo={{
+          src: '/photos/sabrina_photo_48.jpg',
+          alt: 'Des convives font des cœurs avec leurs mains lors d’une soirée',
+        }}
       >
         <a href="#laisser-un-avis" className="btn btn--solid">
           Laisser un avis

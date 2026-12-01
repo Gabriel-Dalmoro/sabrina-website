@@ -699,6 +699,33 @@ body {
   }
 
   /* --------------------------------------------------------------------------
+     Star rating (review form)
+
+     The stars sit in the DOM as 5,4,3,2,1 and are shown reversed, so the
+     stars visually to the left of a star are its later siblings. Picking 4
+     lights 4 and everything after it in the DOM — 3, 2, 1. Hovering previews
+     the same way, and takes over from the current choice while it lasts.
+     -------------------------------------------------------------------------- */
+
+  .star-rating .star {
+    color: rgb(18 19 26 / 0.2);
+  }
+
+  .star-rating label:has(input:checked) .star,
+  .star-rating label:has(input:checked) ~ label .star {
+    color: var(--color-flame-deep);
+  }
+
+  .star-rating:hover label .star {
+    color: rgb(18 19 26 / 0.2);
+  }
+
+  .star-rating label:hover .star,
+  .star-rating label:hover ~ label .star {
+    color: var(--color-flame);
+  }
+
+  /* --------------------------------------------------------------------------
      Marquee ticker
      -------------------------------------------------------------------------- */
 

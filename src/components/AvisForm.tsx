@@ -53,13 +53,16 @@ export default function AvisForm() {
 
       <fieldset>
         <legend className={label}>Votre note (facultatif)</legend>
-        <div className="flex flex-row-reverse justify-end gap-1">
+        {/* DOM order is 5→1, displayed reversed as 1→5. That makes "this
+            star and every star to its left" a sibling selector — see
+            .star-rating in globals.css. */}
+        <div className="star-rating flex flex-row-reverse justify-end gap-1">
           {[5, 4, 3, 2, 1].map((n) => (
             <label key={n} className="group cursor-pointer">
               <input type="radio" name="rating" value={n} className="peer sr-only" />
               <span
                 aria-hidden="true"
-                className="block text-3xl leading-none text-ink/20 transition-colors peer-checked:text-flame-deep peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-electric"
+                className="star block text-3xl leading-none transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-electric"
               >
                 ★
               </span>
