@@ -3,87 +3,83 @@ import PhotoPlate from '@/components/PhotoPlate';
 import Reveal from '@/components/Reveal';
 import ContactForm from '@/components/ContactForm';
 import { pageMetadata } from '@/lib/seo';
+import {
+  LEAD,
+  INTRO,
+  LOVE_LANGUAGE,
+  START_AGAIN,
+  TWELVE,
+  WINE,
+  EDITIONS,
+  COME,
+} from '@/content/ma-table';
 
 export const metadata = pageMetadata({
-  title: "Bienvenue à ma table : ateliers & dîners",
+  title: 'Bienvenue à ma table',
   description:
-    "Ateliers dégustation, wine dinners et dîners à quatre mains sur mesure, pour entreprises, équipes et groupes privés. De 4 à 100 convives, à Lyon, Annecy et en altitude.",
-  path: "/ateliers-degustation",
+    "Douze couverts. Douze histoires. Une seule table. Des dîners de Sabrina Carlier où le vin sert de fil conducteur et l'émotion de destination.",
+  path: '/ateliers-degustation',
 });
 
-/**
- * Sabrina's text from "Page 4 — Bienvenue à ma table". Written as a litany of
- * "il y a eu…", so it is set as one — a list of real evenings rather than a
- * grid of service cards. The specificity is the credibility.
+/** A section heading in display type, sized for her full-sentence titles. */
+function Heading({ children }: { children: string }) {
+  return (
+    <h2
+      className="t-display text-[length:var(--text-display-md)] !leading-none"
+      style={{ color: 'var(--display)' }}
+    >
+      {children}
+    </h2>
+  );
+}
+
+/*
+ * Sabrina's text, verbatim, from src/content/ma-table.ts. The layout follows
+ * her own structure: an opening, then her four headed parts, each on its own
+ * colour block, ending on her signature.
  */
-const EVENINGS = [
-  "Il y a eu des dîners au cœur d'une forêt. D'autres dans un potager, dans un loft annécien, dans mon bar à vin, sur la terrasse de l'Antiquaille qui domine Lyon, dans une cave des Halles, au caveau de Wine You Want.",
-  "Il y a eu des dîners à quatre mains avec des chefs que j'aime profondément. Un atelier dans une suite face au lac d'Annecy. Ceux du Lyon Street Food Festival sous quarante degrés. Et ceux, à plus de 2 500 mètres d'altitude à Val d'Isère, pendant que dehors la neige tombait.",
-  "Il y a eu des ateliers pour quatre personnes. D'autres pour soixante. Des wine dinners réunissant cent convives autour de la même table, avec des vignerons comme invités d'honneur. Des battles entre sommeliers où les régions viticoles s'affrontaient avec passion.",
-  "Il y a eu des dégustations avec les chocolats Voisin, avec la Maison Kaviari, autour de la cuisine bourgeoise avec Hubert Vergoin aux fourneaux, autour du Pérou et de l'extraordinaire Gonzalo, des huîtres, de la street food, des fromages…",
-  "Il y a eu ces ateliers où, avec Nicolas Mielly, nous ouvrions de vieux millésimes de La Chapelle de Paul Jaboulet Aîné. Et ceux où je laissais volontiers la parole à ce grand orateur qu'est Amine Ghanem pour présenter mes premières Plénitude 2 de Dom Pérignon.",
-  "Il y a eu les dégustations consacrées aux vieux millésimes de Bordeaux pour l'Union des Grands Crus de Bordeaux. Et les plus intimistes, imaginées pour célébrer un cinquantième anniversaire autour des cinq vins qu'il fallait, selon moi, avoir goûtés avant ses cinquante ans.",
-  "Il y a eu cet atelier si particulier animé avec ma fille aînée, tout juste diplômée de Ferrandi Paris.",
-  "Il y a eu ces soirées où les vignerons, les brasseurs et les producteurs s'asseyaient simplement à table avec nous. Et celles où mon ami Teddy arrivait avec quelques vieux spiritueux dont il a le secret.",
-];
-
-const NO_FORMAT = [
-  "Au fond, je n'ai jamais vraiment eu de format.",
-  "Je n'ai pas de déroulé figé.",
-  'Pas de recette.',
-];
-
-const WHAT_I_LIKE = [
-  'Réunir des personnes autour d’une table.',
-  'Goûter.',
-  'Échanger.',
-  'Dire ce que l’on ressent plutôt que ce que l’on croit devoir ressentir.',
-  'Raconter les histoires de celles et ceux qui cultivent la terre.',
-];
-
-export default function AteliersPage() {
+export default function MaTablePage() {
   return (
     <>
       <PageHero
         colorway="lemon"
-        kicker="Entreprises, équipes & groupes privés"
+        kicker="Douze couverts · Douze histoires"
         lines={['Bienvenue', 'à ma table']}
-        script="chaque table est différente"
-        scriptX="6%"
-        scriptScale={0.34}
-        scriptAvailable="min(calc(100vw - 3rem), 42rem)"
-        lead="Des ateliers pour quatre personnes, des wine dinners pour cent. En forêt, dans un potager, à 2 500 mètres d'altitude. Aucun déroulé figé — parce que chaque table appelle autre chose."
+        script="une seule table"
+        scriptX="10%"
+        scriptScale={0.38}
+        scriptAvailable="min(calc(100vw - 3rem), 34rem)"
+        lead={LEAD}
         photo={{
           src: '/photos/sabrina_photo_54.jpg',
-          alt: 'Longue tablée de convives lors d’un wine dinner dans une cave voûtée',
+          alt: 'Longue tablée de convives lors d’un dîner dans une cave voûtée',
         }}
       />
 
-      {/* ── THE EVENINGS ─────────────────────────────────────────────────── */}
+      {/* ── OPENING ──────────────────────────────────────────────────────── */}
       <section data-cw="paper" className="relative">
         <div className="mx-auto max-w-[100rem] px-5 py-20 sm:px-8 sm:py-28">
-          <Reveal>
-            <p className="t-label" style={{ color: 'var(--quiet)' }}>
-              Ce qu&apos;il y a eu
-            </p>
-            <h2 className="t-display mt-4 text-[length:var(--text-display-md)]">
-              Des lieux, des chefs,
-              <br />
-              des moments suspendus
-            </h2>
-          </Reveal>
-
-          <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <Reveal className="prose-editorial measure">
-                {EVENINGS.map((p, i) => (
-                  <p key={i}>{p}</p>
+                {INTRO.map((p) => (
+                  <p key={p}>{p}</p>
                 ))}
+              </Reveal>
+
+              <Reveal>
+                <blockquote className="my-12 border-l-4 border-flame pl-6 sm:pl-8">
+                  <p className="t-script t-script-md text-flame">{LOVE_LANGUAGE}</p>
+                </blockquote>
+              </Reveal>
+
+              <Reveal>
+                <p className="t-lead measure">{START_AGAIN}</p>
               </Reveal>
             </div>
 
             <div className="lg:col-span-5">
-              <Reveal className="space-y-8 lg:sticky lg:top-28">
+              <Reveal className="lg:sticky lg:top-28">
                 <PhotoPlate
                   src="/photos/sabrina_photo_42.jpg"
                   alt="Table dressée de fromages, pain et bouteilles ouvertes dans une cave"
@@ -91,10 +87,89 @@ export default function AteliersPage() {
                   ratio="aspect-[3/4]"
                   sizes="(max-width: 1024px) 100vw, 38vw"
                 />
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── TWELVE ───────────────────────────────────────────────────────── */}
+      <section data-cw="ink" className="relative">
+        <span aria-hidden="true" className="grain-layer" />
+
+        <div className="relative z-10 mx-auto max-w-[100rem] px-5 py-20 sm:px-8 sm:py-28">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <Heading>{TWELVE.heading}</Heading>
+            </Reveal>
+
+            <div className="lg:col-span-7">
+              <Reveal className="prose-editorial measure">
+                {TWELVE.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </Reveal>
+              <Reveal>
+                <p className="t-script t-script-md mt-10" style={{ color: 'var(--script)' }}>
+                  {TWELVE.closing}
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── WINE ─────────────────────────────────────────────────────────── */}
+      <section data-cw="paper" className="relative">
+        <div className="mx-auto max-w-[100rem] px-5 py-20 sm:px-8 sm:py-28">
+          <Reveal className="max-w-[56rem]">
+            <Heading>{WINE.heading}</Heading>
+          </Reveal>
+
+          <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <Reveal className="prose-editorial measure">
+                {WINE.intro.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </Reveal>
+
+              {/* Her four "Celle d'…" stories, set as the list they are. */}
+              <Reveal>
+                <ul className="measure mt-10">
+                  {WINE.stories.map((story) => (
+                    <li
+                      key={story}
+                      className="flex items-baseline gap-3 border-t py-4"
+                      style={{ borderColor: 'var(--rule)' }}
+                    >
+                      <span aria-hidden="true" className="shrink-0" style={{ color: 'var(--accent)' }}>
+                        —
+                      </span>
+                      {story}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+
+              <Reveal className="prose-editorial measure mt-10">
+                {WINE.after.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </Reveal>
+
+              <Reveal>
+                <p className="t-script t-script-md mt-10 text-electric">{WINE.closing}</p>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-5">
+              <Reveal className="lg:sticky lg:top-28">
                 <PhotoPlate
                   src="/photos/sabrina_photo_16.jpg"
                   alt="Terrasse enneigée en altitude à Val d’Isère"
-                  ratio="aspect-[4/3]"
+                  offset="var(--color-lemon)"
+                  ratio="aspect-[4/5]"
                   sizes="(max-width: 1024px) 100vw, 38vw"
                 />
               </Reveal>
@@ -103,50 +178,66 @@ export default function AteliersPage() {
         </div>
       </section>
 
-      {/* ── NO FORMAT ────────────────────────────────────────────────────── */}
-      <section data-cw="ink" className="relative">
+      {/* ── EDITIONS ─────────────────────────────────────────────────────── */}
+      <section data-cw="lilac" className="relative">
         <span aria-hidden="true" className="grain-layer" />
 
         <div className="relative z-10 mx-auto max-w-[100rem] px-5 py-20 sm:px-8 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              {NO_FORMAT.map((line) => (
-                <p
-                  key={line}
-                  className="t-display text-[length:var(--text-display-sm)] leading-tight"
-                  style={{ color: 'var(--display)' }}
-                >
-                  {line}
-                </p>
-              ))}
+            <Reveal className="lg:col-span-5">
+              <Heading>{EDITIONS.heading}</Heading>
+            </Reveal>
 
-              <p className="t-lead mt-8" style={{ color: 'var(--quiet)' }}>
-                La seule chose que j&apos;aime, c&apos;est :
-              </p>
-            </div>
-
-            <div className="lg:col-span-6">
-              <ul>
-                {WHAT_I_LIKE.map((item) => (
-                  <li
-                    key={item}
-                    className="border-t py-4"
-                    style={{ borderColor: 'var(--rule)' }}
-                  >
-                    {item}
-                  </li>
+            <div className="lg:col-span-7">
+              <Reveal className="prose-editorial measure">
+                {EDITIONS.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
                 ))}
-              </ul>
-
-              <p className="t-script mt-10 t-script-md" style={{ color: 'var(--script)' }}>
-                Parce que chaque table est unique.
-              </p>
+              </Reveal>
+              <Reveal>
+                <p className="t-script t-script-md mt-10" style={{ color: 'var(--script)' }}>
+                  {EDITIONS.closing}
+                </p>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      <ContactForm defaultSubject="Atelier ou dîner en entreprise" />
+      {/* ── COME AS YOU ARE ──────────────────────────────────────────────── */}
+      <section data-cw="ink" className="relative">
+        <span aria-hidden="true" className="grain-layer" />
+
+        <div className="relative z-10 mx-auto max-w-[100rem] px-5 py-20 sm:px-8 sm:py-28">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <Heading>{COME.heading}</Heading>
+            </Reveal>
+
+            <div className="lg:col-span-7">
+              <Reveal className="prose-editorial measure">
+                {COME.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </Reveal>
+
+              <Reveal>
+                <p className="t-script t-script-lg mt-12" style={{ color: 'var(--script)' }}>
+                  {COME.closing}
+                </p>
+                <p className="t-label mt-8" style={{ color: 'var(--display)' }}>
+                  {COME.signature[0]}
+                </p>
+                <p className="t-label mt-2" style={{ color: 'var(--quiet)' }}>
+                  {COME.signature[1]}
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ContactForm defaultSubject="Bienvenue à ma table" />
     </>
   );
 }
