@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import AvisCard from '@/components/AvisCard';
 import { ADMIN_READY, isAdmin } from '@/lib/admin-auth';
-import { getAll, STORAGE_READY, type Avis, type AvisStatus } from '@/lib/avis';
+import { getAll, STORAGE_READY, storageDiagnostics, type Avis, type AvisStatus } from '@/lib/avis';
 import { changeStatus, logoutAction, removeAvis } from './actions';
 import { AddTestimonialForm, LoginForm } from './forms';
 
@@ -69,13 +69,24 @@ function Row({ avis }: { avis: Avis }) {
 
 export default async function AdminAvisPage() {
   if (!ADMIN_READY || !STORAGE_READY) {
+    const diag = storageDiagnostics();
     return (
       <Shell>
         <p className="t-lead measure">Cette page n&apos;est pas encore configurée.</p>
         <ul className="t-small measure mt-6 list-disc space-y-2 pl-5">
           {!STORAGE_READY ? <li>Base de données : à connecter dans Vercel (Storage → Upstash Redis).</li> : null}
-          {!ADMIN_READY ? <li>Mot de passe : définir ADMIN_PASSWORD (8 caractères minimum) dans Vercel.</li> : null}
+          {!ADMIN_READY ? <li>Mot de passe : définir ADMIN_PASSWORD (8 caractères minimum) dans Vercel, pour Production et Preview, puis redéployer.</li> : null}
         </ul>
+        {!STORAGE_READY ? (
+          <div className="t-small measure mt-8 border-t pt-6" style={{ borderColor: 'var(--rule)' }}>
+            <p className="t-label">Diagnostic</p>
+            <p className="mt-3">
+              Variables vues :{' '}
+              {diag.seen.length ? <code className="t-ui text-xs">{diag.seen.join(', ')}</code> : 'aucune'}
+            </p>
+            {diag.hint ? <p className="mt-3">{diag.hint}</p> : null}
+          </div>
+        ) : null}
       </Shell>
     );
   }

@@ -44,13 +44,52 @@ export { LIMITS } from './avis-limits';
 
 const KEY = 'avis';
 
-const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+/*
+ * Vercel's Upstash integration names its variables differently depending on
+ * how it was connected: KV_REST_API_URL, UPSTASH_REDIS_REST_URL, or either
+ * one behind a custom prefix chosen in the connect dialog (STORAGE_KV_…).
+ * Any of them works, as long as the URL and token share a prefix.
+ */
+function findCredentials(): { url: string; token: string } | null {
+  const env = process.env;
+  for (const name of Object.keys(env)) {
+    const m = name.match(/^(.*?)(KV_REST_API|UPSTASH_REDIS_REST)_URL$/);
+    if (!m) continue;
+    const url = env[name];
+    const token = env[`${m[1]}${m[2]}_TOKEN`];
+    if (url?.startsWith('https://') && token) return { url, token };
+  }
+  return null;
+}
+
+const credentials = findCredentials();
+const url = credentials?.url;
+const token = credentials?.token;
 const redis = url && token ? new Redis({ url, token }) : null;
 const useFile = !redis && process.env.NODE_ENV !== 'production';
 
 /** False in production until the database is connected. */
 export const STORAGE_READY = Boolean(redis) || useFile;
+
+/**
+ * For the admin page's setup notice: the NAMES of storage-looking variables
+ * this deployment can see — never their values — so a misconnected database
+ * can be diagnosed without opening the Vercel logs.
+ */
+export function storageDiagnostics(): { seen: string[]; hint: string | null } {
+  const seen = Object.keys(process.env)
+    .filter((n) => /REDIS|KV_|UPSTASH/.test(n))
+    .sort();
+  let hint: string | null = null;
+  if (seen.length === 0) {
+    hint =
+      "Aucune variable de base de données n'est visible par ce déploiement. Dans Vercel → Storage → la base → Projects, vérifiez qu'elle est connectée à ce projet ET aux environnements Preview et Production, puis redéployez.";
+  } else if (seen.some((n) => /REDIS_URL$/.test(n)) && !seen.some((n) => /REST_API_URL$|REDIS_REST_URL$/.test(n))) {
+    hint =
+      "La base visible est un Redis classique (REDIS_URL), pas Upstash. Créez plutôt une base « Upstash for Redis » depuis le Marketplace de Vercel.";
+  }
+  return { seen, hint };
+}
 
 /* --------------------------------------------------------------------------
    Storage: a single Redis hash, id → JSON. A few hundred reviews at most;
