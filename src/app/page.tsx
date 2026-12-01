@@ -6,6 +6,7 @@ import Reveal from '@/components/Reveal';
 import Chapter, { type ChapterData } from '@/components/Chapter';
 import PhotoGallery from '@/components/PhotoGallery';
 import JournalTeaser from '@/components/JournalTeaser';
+import HomeReviews from '@/components/HomeReviews';
 import { CONTACT_EMAIL } from '@/lib/nav';
 import {
   OPENING,
@@ -383,6 +384,11 @@ export default function HomePage() {
 
       {/* ── GALLERY ──────────────────────────────────────────────────────── */}
       <PhotoGallery />
+
+      {/* ── REVIEWS ──────────────────────────────────────────────────────── */}
+      {/* A pile of approved reviews that flips on its own. Absent until the
+          first one is approved. Ink between the paper gallery and flame CTA. */}
+      <HomeReviews />
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
       <section data-cw="flame" className="relative">

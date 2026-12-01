@@ -19,12 +19,14 @@ export type LoginState = { error?: string } | null;
 export async function loginAction(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const ok = await logIn(String(formData.get('password') ?? ''));
   if (!ok) return { error: 'Mot de passe incorrect.' };
-  redirect('/admin/avis');
+  // Back to the admin page she logged in from; only ever an /admin path.
+  const next = String(formData.get('next') ?? '');
+  redirect(/^\/admin(\/[a-z-]*)?$/.test(next) ? next : '/admin');
 }
 
 export async function logoutAction() {
   await logOut();
-  redirect('/admin/avis');
+  redirect('/admin');
 }
 
 export type AddState = { ok: boolean; error?: string } | null;

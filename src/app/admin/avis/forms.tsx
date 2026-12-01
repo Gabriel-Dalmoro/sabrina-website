@@ -8,10 +8,11 @@ const field =
   't-ui w-full border-2 border-ink bg-paper px-4 py-3 text-[0.9375rem] text-ink outline-none focus:border-electric';
 const label = 't-label mb-2 block';
 
-export function LoginForm() {
+export function LoginForm({ next = '/admin' }: { next?: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(loginAction, null);
   return (
     <form action={action} className="max-w-sm space-y-5">
+      <input type="hidden" name="next" value={next} />
       <div>
         <label htmlFor="admin-password" className={label}>Mot de passe</label>
         <input id="admin-password" name="password" type="password" required autoComplete="current-password" className={field} />
