@@ -45,6 +45,11 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link href="/avis" className="hover:underline">
+                  Avis
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:underline">
                   Contact
                 </Link>

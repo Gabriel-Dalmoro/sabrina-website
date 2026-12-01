@@ -43,3 +43,6 @@ next-env.d.ts
 
 # cached font download for the asset generator
 .devtools/.fontcache/
+
+# Local stand-in for the reviews database (dev only)
+/.data/

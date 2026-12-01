@@ -35,8 +35,9 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      { userAgent: '*', allow: '/' },
-      { userAgent: aiCrawlers, allow: '/' },
+      // The reviews admin is also noindex; this keeps crawlers off it entirely.
+      { userAgent: '*', allow: '/', disallow: '/admin/' },
+      { userAgent: aiCrawlers, allow: '/', disallow: '/admin/' },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

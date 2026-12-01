@@ -23,9 +23,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/cv': 0.7,
     '/contact': 0.6,
     '/journal': 0.8,
+    '/avis': 0.6,
   };
 
-  const paths = [...NAV_LINKS.map((l) => l.href), '/contact'];
+  const paths = [...NAV_LINKS.map((l) => l.href), '/avis', '/contact'];
 
   const pages: MetadataRoute.Sitemap = paths.map((path) => ({
     url: `${SITE_URL}${path === '/' ? '' : path}`,
